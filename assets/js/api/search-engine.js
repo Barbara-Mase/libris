@@ -17,20 +17,17 @@ function searchParams(event) {
     const params = new URLSearchParams();
     params.append("q", event.target.elements.search.value);
     params.append("limit", "32");
-
     return params
 }
 
 function fetchBooks(searchParams) {
 
     fetch(`https://openlibrary.org/search.json?${searchParams}`)
-
         .then(response => response.json()) // fetch me renvoie une Promise, j'utilise .json() pour faire l'équivalent d'un JSON.parse()
         .then(data => {
             displayBooks(data.docs);
         })
-        .catch(err => console.error(err));
-
+        .catch(err => console.error(err))
 }
 
 function displayBooks(docs) {

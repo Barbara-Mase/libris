@@ -1,10 +1,12 @@
 
 <main>
+    <div class="container-error">
     <?php if(isset($errors)) {
         foreach ($errors as $error) {
             ?> <p class="error"><?= $error ?></p>
         <?php }
     }?>
+    </div>
     <section id="container-home">
         <div class="container-research-tool">
             <h2>Find a book</h2>

@@ -146,100 +146,7 @@ h2 {
   }
 }
 
-/* menu burger */
 
-
-
-
-/**,*::before,*:after{box-sizing: border-box}
-
-!*input[type="checkbox"]*!.menu_hamburger {
-
-  position: absolute;
-                            left: -100vw;;
-
-                          }
-
-
-.div-menu-burger label {
-  font-size: 0rem;
-}
-
-.menu_hamburger+label{
-
-  cursor: pointer;
-  position: relative;
-  margin: 5rem auto;
-  top: 1em;
-  display: flex;
-  justify-content: center;
-  width: 80px;
-}
-
-
-.menu_hamburger+label span{
-
-  position: absolute;
-  top: 50%;
-  margin-top: -5px;
-  width: 80px;
-  height: 10px;
-  background-color: $yellow;
-  border-radius: 20px;
-
-}
-
-.menu_hamburger+label span::before {
-
-
-  position: absolute;
-  content: '';
-  width: inherit;
-  height: inherit;
-  background-color: inherit;
-  top: -20px;
-  border-radius: inherit;
-}
-
-.menu_hamburger+label span::after {
-
-
-  position: absolute;
-  content: '';
-  width: inherit;
-  height: inherit;
-  background-color: inherit;
-  bottom: -20px;
-  border-radius: inherit;
-}
-
-.menu_hamburger:checked+label span{
-
-  transform: rotate(45deg);
-
-}
-
-.menu_hamburger:checked+label span::before{
-
-  top:unset
-
-}
-
-.menu_hamburger:checked+label span::after{
-
-  bottom: unset;
-  transform: rotate(-90deg);
-
-}
-
-nav {
-  position: fixed;
-  top: 0;
-  right: 0;
-  background-color: $yellow;
-  width: 10em;
-  display: none;
-}*/
 
 
 
@@ -274,6 +181,16 @@ nav {
     }
 
     /*HOME*/
+/*errors*/
+
+.container-error {
+  width: 100%;
+  border: solid red 1px;
+}
+
+.error {
+  margin: auto;
+}
 
     /* research tool */
 
@@ -521,11 +438,11 @@ nav {
       }
     }
 
-    .card-comment, .no-comment, .card-comment-profile {
+    .card-comment, .no-comment, .card-comment-profile, .card-users-list {
       border: 1px solid $lavender;
       margin: 1em;
       padding: 2em;
-      border-radius: 3%;
+      border-radius: 1%;
       background: #8093ff;
       background: linear-gradient(317deg, rgba(128, 147, 255, 1) 0%, rgba(224, 224, 255, 1) 22%, rgba(255, 255, 255, 1) 100%);
       box-shadow: 1px 1px 1px $royal-blue;
@@ -818,6 +735,45 @@ nav {
         }
       }
     }
+
+
+ /*USERS LIST*/
+
+.users-list-username {
+  text-align: center;
+}
+
+.users-list-registration-date, .users-list-last-login {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.users-list-intro {
+  font-size: 1.1rem;
+}
+
+.users-list-button {
+  padding: 0.3em;
+  border-radius: 4%;
+  background-color: $background-color;
+  border-color: $background-color;
+  color: $yellow;
+  text-align: center;
+
+}
+
+.users-list-button:hover {
+  cursor: pointer;
+  color: $background-color;
+  background-color: $yellow;
+  border-color: $yellow;
+}
+
+.users-list-button a:visited {
+  color: $yellow;
+}
+
+
 
 
 

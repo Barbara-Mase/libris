@@ -39,8 +39,6 @@ class BookController extends AbstractController {
     //à ajouter : une vérification des erreurs potentiels
     public function checkCreate() : void
     {
-        // Ajouter une gestion d'erreur si possible
-
         //Vérifier si le livre existe en bdd
         $bm = new BookManager();
         $book = $bm->findByKey($_POST['key']);
