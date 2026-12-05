@@ -13,6 +13,12 @@
   margin: 0;
   padding: 0;
   font-family: "K2D";
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
@@ -49,9 +55,11 @@ h2 {
   width: 100%;
 }
 .header .header-top {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
+  width: 100%;
 }
 @media screen and (max-width: 478px) {
   .header .header-top {
@@ -73,67 +81,111 @@ h2 {
   color: #F6E06E;
   font-size: 3rem;
   font-family: "Expletus Sans";
-  margin: auto;
+  margin-left: 42%;
 }
 @media screen and (max-width: 478px) {
   .header .header-top h1 {
-    margin-bottom: 0.8em;
+    margin: auto;
+    margin-bottom: 0.5em;
   }
 }
-
-.header-bottom {
+@media screen and (max-width: 478px) {
+  .header .header-top .header-top-right {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+  }
+}
+.header .header-top {
+  /* BURGER */
+}
+.header .header-top .burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+@media screen and (max-width: 478px) {
+  .header .header-top .burger {
+    display: flex;
+  }
+}
+.header .header-top .burger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #F6E06E;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.header .header-top .burger.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.header .header-top .burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.header .header-top .burger.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+.header .header-bottom {
   display: flex;
   justify-content: space-between;
   background-color: #321278;
   padding: 1em;
 }
 @media screen and (max-width: 478px) {
-  .header-bottom {
+  .header .header-bottom {
+    display: none;
     flex-direction: column;
     text-align: center;
   }
+  .header .header-bottom.open {
+    display: flex;
+  }
 }
-.header-bottom a {
+.header .header-bottom a {
   margin-left: 2em;
   color: white;
   font-size: 1.2rem;
   letter-spacing: 1px;
 }
 @media screen and (max-width: 478px) {
-  .header-bottom a {
+  .header .header-bottom a {
     margin: 0.5em;
   }
 }
-.header-bottom .nav-menu ul {
+.header .header-bottom .nav-menu ul {
   display: flex;
   flex-direction: row;
   align-content: center;
 }
 @media screen and (max-width: 478px) {
-  .header-bottom .nav-menu ul {
+  .header .header-bottom .nav-menu ul {
     flex-direction: column;
   }
 }
-.header-bottom .nav-menu ul li {
+.header .header-bottom .nav-menu ul li {
   color: white;
   list-style: none;
   margin: 0.2em;
 }
 @media screen and (max-width: 478px) {
-  .header-bottom .nav-menu ul li {
+  .header .header-bottom .nav-menu ul li {
     margin: 0.5em;
   }
 }
-.header-bottom .nav-menu ul li a {
+.header .header-bottom .nav-menu ul li a {
   font-size: 1.2rem;
   letter-spacing: 1px;
 }
-.header-bottom .nav-menu ul li a:visited {
+.header .header-bottom .nav-menu ul li a:visited {
   color: white;
-}
-.header-bottom .switch-dark-mode {
-  height: 3em;
-  width: 5em;
 }
 
 /* FOOTER */
@@ -180,11 +232,13 @@ footer .footer-content .social-medias span i {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 #container-home .container-research-tool {
   display: flex;
   align-items: center;
   flex-direction: column;
+  width: 100%;
 }
 #container-home .container-research-tool h2 {
   font-size: 4rem;
@@ -202,12 +256,12 @@ footer .footer-content .social-medias span i {
   background: #8093ff;
   background: linear-gradient(317deg, rgb(128, 147, 255) 0%, rgb(224, 224, 255) 22%, rgb(255, 255, 255) 100%);
   border: 2px solid #A5A5c0;
-  border-radius: 3%;
+  border-radius: 4px;
   box-shadow: 1px 1px 1px #321278;
 }
 @media screen and (max-width: 478px) {
   #container-home .container-research-tool form {
-    width: 23em;
+    width: 100%;
   }
 }
 #container-home .container-research-tool form input {
@@ -561,16 +615,47 @@ footer .footer-content .social-medias span i {
 }
 
 /* Profil : section liste de livre */
+.section-book-list .swiper {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 3em;
+}
+.section-book-list .book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 25em;
+}
+@media screen and (max-width: 478px) {
+  .section-book-list .book-card {
+    width: 13em;
+  }
+}
+.section-book-list .book-card h3, .section-book-list .book-card p {
+  margin-left: 0.5em;
+  margin-top: 0.4em;
+}
+.section-book-list .book-card form {
+  margin: 0.7em auto auto 3.5em;
+}
+.section-book-list .div-book-cover {
+  width: 100%;
+}
+.section-book-list .div-book-cover .cover-book-list {
+  width: 100%;
+  height: 18em;
+  object-fit: cover;
+  display: block;
+}
+.section-book-list .swiper-button-prev,
+.section-book-list .swiper-button-next {
+  color: darkorange;
+}
 .section-book-list .book-list-card {
   border: 1px solid #0D0B2B;
   box-shadow: 8px 5px 5px #0D0B2B;
   border-radius: 5px;
-  width: 13em;
-  margin: 3em;
-}
-.section-book-list .book-list-card img {
-  width: 100%;
-  height: 18em;
 }
 .section-book-list .book-list-card .button-remove-book {
   padding: 0.3em;
@@ -590,10 +675,28 @@ footer .footer-content .social-medias span i {
 }
 
 /* profil : section commentaires*/
-.card-comment-profile {
+@media screen and (max-width: 478px) {
+  .div-profile {
+    width: 100%;
+    margin: auto;
+  }
+}
+@media screen and (max-width: 478px) {
+  .div-profile .section-user-comments {
+    width: 100%;
+    margin: auto;
+  }
+}
+.div-profile .section-user-comments .card-comment-profile {
   position: relative;
 }
-.card-comment-profile .button-delete-comment {
+@media screen and (max-width: 478px) {
+  .div-profile .section-user-comments .card-comment-profile {
+    width: 70%;
+    margin: 1em auto;
+  }
+}
+.div-profile .section-user-comments .card-comment-profile .button-delete-comment {
   padding: 0.3em;
   display: block;
   border-radius: 4%;
@@ -604,13 +707,13 @@ footer .footer-content .social-medias span i {
   right: 1.5em;
   bottom: 1em;
 }
-.card-comment-profile .button-delete-comment:hover {
+.div-profile .section-user-comments .card-comment-profile .button-delete-comment:hover {
   cursor: pointer;
   color: #0D0B2B;
   background-color: #F6E06E;
   border-color: #F6E06E;
 }
-.card-comment-profile .comment-content-profile {
+.div-profile .section-user-comments .card-comment-profile .comment-content-profile {
   padding-bottom: 1em;
 }
 
@@ -633,6 +736,11 @@ footer .footer-content .social-medias span i {
   border: 2px solid #A5A5c0;
   border-radius: 3%;
   box-shadow: 1px 1px 1px #321278;
+}
+@media screen and (max-width: 478px) {
+  .form-account-settings, .form-login, .form-register {
+    width: 70%;
+  }
 }
 .form-account-settings label, .form-login label, .form-register label {
   margin-left: 0.7em;
@@ -670,6 +778,19 @@ footer .footer-content .social-medias span i {
 }
 
 /*USERS LIST*/
+@media screen and (max-width: 478px) {
+  .users-list-container {
+    margin: auto;
+    width: 100%;
+  }
+}
+@media screen and (max-width: 478px) {
+  .users-list-container .card-users-list {
+    width: 70%;
+    margin: 1em auto;
+  }
+}
+
 .users-list-username {
   text-align: center;
 }

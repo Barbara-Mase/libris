@@ -33,13 +33,13 @@
                                     <?php } ?>
                                     <h3 class="list-book-title"><?php
                                         if(strlen($book->getTitle()) > 20) {
-                                            echo substr($book->getTitle(), 0, 20) . "...";
+                                            echo substr($book->getTitle(), 0, 15) . "...";
                                         } else {
                                             echo $book->getTitle();
                                         }
                                         ?></h3>
                                     <p class="list-book-author"><?php if(strlen($book->getAuthor()) > 20) {
-                                            echo substr($book->getAuthor(), 0, 25) . "...";
+                                            echo substr($book->getAuthor(), 0, 15) . "...";
                                         } else {
                                             echo $book->getAuthor();
                                         }?></p>
@@ -53,10 +53,8 @@
                         }
                         }?>
                     </div>
-                    <!--<div class="swiper-pagination"></div>
                     <div class="swiper-button-prev"></div>
-                    <div class="swiper-button-next"></div>-->
-                    <div class="swiper-scrollbar"></div>
+                    <div class="swiper-button-next"></div>
                 </div>
             </section>
             <section class="section-user-comments">

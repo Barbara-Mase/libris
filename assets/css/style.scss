@@ -27,6 +27,12 @@ $lavender: #A5A5c0;
   margin: 0;
   padding: 0;
   font-family: "K2D";
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 body {
   display: flex;
@@ -57,39 +63,91 @@ h2 {
 /*HEADER*/
 
 .header {
-    background-color: $background-color;
-    width: 100%;
-
+  background-color: $background-color;
+  width: 100%;
 
   .header-top {
+    position: relative; // repère pour placer le burger en haut à droite
     display: flex;
     flex-direction: row;
     align-items: center;
+    width: 100%;
+
     @include mobile {
       flex-direction: column;
       justify-content: center;
-  }
+    }
 
     .logo-libris {
       height: 6em;
       width: 5em;
       margin-left: 2em;
+
       @include mobile {
         margin-left: 0;
       }
     }
+
     h1 {
       color: $yellow;
       font-size: 3rem;
       font-family: "Expletus Sans";
-      margin: auto;
-      //transform: translateX(-50%);
-      //transform: translateY(-50%);
+      margin-left: 42%;
+
+
       @include mobile {
-        margin-bottom: 0.8em;
+        margin: auto;
+        margin-bottom: 0.5em;
       }
     }
+
+    .header-top-right {
+      @include mobile {
+        position: absolute;
+        top: 0.5em;
+        right: 0.5em;
       }
+    }
+
+    /* BURGER */
+    .burger {
+      display: none; // caché sur grand écran
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+
+      @include mobile {
+        display: flex;
+      }
+
+      span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: $yellow; // adapte si besoin (white, etc.)
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+
+      // Animation en croix quand le menu est ouvert
+      &.active {
+        span:nth-child(1) {
+          transform: translateY(9px) rotate(45deg);
+        }
+        span:nth-child(2) {
+          opacity: 0;
+        }
+        span:nth-child(3) {
+          transform: translateY(-9px) rotate(-45deg);
+        }
+      }
+    }
   }
 
   .header-bottom {
@@ -97,25 +155,33 @@ h2 {
     justify-content: space-between;
     background-color: $royal-blue;
     padding: 1em;
+
     @include mobile {
+      display: none; // menu caché par défaut
       flex-direction: column;
       text-align: center;
+
+      &.open {
+        display: flex; // affiché quand le burger est actif
+      }
     }
 
-   a {
+    a {
       margin-left: 2em;
       color: white;
-     font-size: 1.2rem;
-     letter-spacing: 1px;
-     @include mobile {
-       margin: 0.5em;
-     }
+      font-size: 1.2rem;
+      letter-spacing: 1px;
 
+      @include mobile {
+        margin: 0.5em;
+      }
     }
+
     .nav-menu ul {
       display: flex;
       flex-direction: row;
       align-content: center;
+
       @include mobile {
         flex-direction: column;
       }
@@ -124,6 +190,7 @@ h2 {
         color: white;
         list-style: none;
         margin: 0.2em;
+
         @include mobile {
           margin: 0.5em;
         }
@@ -137,17 +204,9 @@ h2 {
       li a:visited {
         color: white;
       }
-  }
-
-
-  .switch-dark-mode {
-    height: 3em;
-    width: 5em;
+    }
   }
 }
-
-
-
 
 
 /* FOOTER */
@@ -201,11 +260,13 @@ h2 {
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      width: 100%;
 
       .container-research-tool {
         display: flex;
         align-items: center;
         flex-direction: column;
+        width: 100%;
 
 
         h2 {
@@ -223,10 +284,10 @@ h2 {
           background: #8093ff;
           background: linear-gradient(317deg, rgba(128, 147, 255, 1) 0%, rgba(224, 224, 255, 1) 22%, rgba(255, 255, 255, 1) 100%);
           border: 2px solid $lavender;
-          border-radius: 3%;
+          border-radius: 4px;
           box-shadow: 1px 1px 1px $royal-blue;
           @include mobile {
-            width: 23em;
+            width: 100%;
           }
 
           input {
@@ -601,20 +662,58 @@ h2 {
 
     /* Profil : section liste de livre */
 
+
     .section-book-list {
+
+      .swiper {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 3em;
+      }
+
+      .book-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        box-sizing: border-box;
+        height: 25em;
+        @include mobile {
+          width: 13em;
+        }
+
+
+        h3, p {
+          margin-left: 0.5em;
+          margin-top: 0.4em;
+        }
+
+
+        form {
+          margin: 0.7em auto auto 3.5em;
+        }
+      }
+
+      .div-book-cover {
+        width: 100%;
+
+        .cover-book-list {
+          width: 100%;
+          height: 18em;
+          object-fit: cover;
+          display: block
+        }
+      }
+
+      .swiper-button-prev,
+      .swiper-button-next {
+        color: darkorange;
+
+      }
 
       .book-list-card {
         border: 1px solid $background-color;
         box-shadow: 8px 5px 5px $background-color;
         border-radius: 5px;
-        width: 13em;
-        margin: 3em;
-
-        img {
-          width: 100%;
-          height: 18em;
-
-        }
 
         .button-remove-book {
           padding: 0.3em;
@@ -640,8 +739,26 @@ h2 {
 
     /* profil : section commentaires*/
 
+.div-profile {
+  @include mobile {
+    width: 100%;
+    margin: auto;
+  }
+
+
+  .section-user-comments {
+  @include mobile {
+    width: 100%;
+    margin: auto;
+  }
+
     .card-comment-profile {
       position: relative;
+      @include mobile {
+        width: 70%;
+        margin: 1em auto;
+      }
+
 
       .button-delete-comment {
         padding: 0.3em;
@@ -668,6 +785,8 @@ h2 {
       }
 
     }
+  }
+}
 
     /* PAGES AUTHENTIFICATION */
 
@@ -692,6 +811,9 @@ h2 {
       border: 2px solid $lavender;
       border-radius: 3%;
       box-shadow: 1px 1px 1px $royal-blue;
+      @include mobile {
+        width: 70%;
+      }
 
       label {
         margin-left: 0.7em;
@@ -738,6 +860,21 @@ h2 {
 
 
  /*USERS LIST*/
+
+.users-list-container {
+  @include mobile {
+    margin: auto;
+    width: 100%;
+  }
+
+  .card-users-list {
+    @include mobile {
+      width: 70%;
+      margin: 1em auto;
+    }
+
+  }
+}
 
 .users-list-username {
   text-align: center;

@@ -1,18 +1,17 @@
 <main>
-    <div class="user-list-container">
-        <ul class="user-list">
+    <div class="users-list-container">
+        <h2>Users list</h2>
         <?php
         if (isset($users)) {
             foreach ($users as $user) { ?>
                 <div class="card-users-list">
                     <h3 class="users-list-username"><?php echo $user->getUsername(); ?></h3>
-                    <p class="users-list-registration-date"><?= $registrationDate = $user->getRegistrationDate()->format('Y-m-d H:i');?></p>
-                    <p class="users-list-last-login"><?= $user->getLastLogin()->format('Y-m-d H:i')?></p>
+                    <p class="users-list-registration-date">Member since <?= $registrationDate = $user->getRegistrationDate()->format('Y-m-d H:i');?></p>
+                    <p class="users-list-last-login">Last seen on <?= $user->getLastLogin()->format('Y-m-d H:i')?></p>
                     <p class="users-list-intro"><?= $user->getIntro()?></p>
                     <button class="users-list-button"><a href=index.php?route=profile&id=<?php echo $user->getId()?>>Profile</a></button>
                 </div>
                 <?php }
         } ?>
-        </ul>
     </div>
 </main>
