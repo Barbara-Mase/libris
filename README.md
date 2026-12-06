@@ -72,7 +72,7 @@ Ce site a été réalisé dans le cadre d'une formation en développement web di
 ### Étapes d'installation 
 - Éxecuter la commande `composer install` dans Powershell ou dans l'invite de commande
 - Cloner le dépôt
-- Rentrez les informations de connexion à votre base de données dans un fichier .env (voir fichier d'exemple .env.example). Ne pas versionner ce fichier dans GitHub
+- Rentrez les informations de connexion à votre base de données dans un fichier .env (voir fichier d'exemple .env.example). Ne pas versionner ce fichier dans GitHub pour des raisons de sécurité
 - Commande pour compiler le scss dans votre IDE : `sass --watch style.scss style.css`
 - Pour la création d'un compte administrateur, modifier la colonne role dans la table `users` en ADMIN
 
